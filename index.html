@@ -20,235 +20,153 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            overflow: hidden;
+            overflow-x: hidden;
             user-select: none;
             -webkit-user-select: none;
             -webkit-tap-highlight-color: transparent;
             touch-action: manipulation;
         }
 
-        /* 背景星星装饰 */
-        .stars {
-            position: fixed;
-            top: 0; left: 0; right: 0; bottom: 0;
-            pointer-events: none;
-            z-index: 0;
-        }
-        .star {
-            position: absolute;
-            background: white;
-            border-radius: 50%;
-            animation: twinkle var(--dur) ease-in-out infinite;
-            animation-delay: var(--delay);
-            opacity: 0;
-        }
-        @keyframes twinkle {
-            0%, 100% { opacity: 0.1; transform: scale(1); }
-            50% { opacity: 0.8; transform: scale(1.3); }
-        }
+        .stars { position: fixed; top: 0; left: 0; right: 0; bottom: 0; pointer-events: none; z-index: 0; }
+        .star { position: absolute; background: white; border-radius: 50%; animation: twinkle var(--dur) ease-in-out infinite; animation-delay: var(--delay); opacity: 0; }
+        @keyframes twinkle { 0%,100%{opacity:0.1;transform:scale(1)} 50%{opacity:0.8;transform:scale(1.3)} }
 
-        .container {
-            position: relative;
-            z-index: 1;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 16px;
-            padding: 16px;
-        }
+        .container { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 12px; }
 
-        /* 标题 */
-        .title {
-            font-size: 32px;
-            font-weight: 900;
-            background: linear-gradient(135deg, #f9ca24, #ff6b6b, #a55eea, #2ed573);
-            background-size: 300% 300%;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            animation: gradient-shift 3s ease-in-out infinite;
-            letter-spacing: 4px;
-        }
-        @keyframes gradient-shift {
-            0%, 100% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-        }
+        .title { font-size: 30px; font-weight: 900; background: linear-gradient(135deg, #f9ca24, #ff6b6b, #a55eea, #2ed573); background-size: 300% 300%; -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; animation: gradient-shift 3s ease-in-out infinite; letter-spacing: 4px; }
+        @keyframes gradient-shift { 0%,100%{background-position:0% 50%} 50%{background-position:100% 50%} }
 
-        /* 分数面板 */
-        .score-panel {
-            display: flex;
-            gap: 20px;
-            align-items: center;
-        }
-        .score-box {
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            border-radius: 16px;
-            padding: 10px 20px;
-            text-align: center;
-            min-width: 80px;
-        }
-        .score-label {
-            font-size: 11px;
-            color: rgba(255, 255, 255, 0.6);
-            text-transform: uppercase;
-            letter-spacing: 2px;
-        }
-        .score-value {
-            font-size: 26px;
-            font-weight: 800;
-            color: #f9ca24;
-            font-variant-numeric: tabular-nums;
-        }
-        .combo-text {
-            font-size: 14px;
-            font-weight: 700;
-            color: #ff6b6b;
-            min-height: 20px;
-            transition: all 0.3s;
-        }
+        .score-panel { display: flex; gap: 16px; align-items: center; }
+        .score-box { background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.2); border-radius: 14px; padding: 8px 16px; text-align: center; min-width: 70px; }
+        .score-label { font-size: 10px; color: rgba(255,255,255,0.6); letter-spacing: 2px; }
+        .score-value { font-size: 24px; font-weight: 800; color: #f9ca24; font-variant-numeric: tabular-nums; }
+        .combo-text { font-size: 14px; font-weight: 700; color: #ff6b6b; min-height: 20px; transition: all 0.3s; }
 
-        /* 游戏面板 */
-        .board-wrapper {
-            background: rgba(0, 0, 0, 0.3);
-            border-radius: 20px;
-            padding: var(--board-pad);
-            box-shadow:
-                0 20px 60px rgba(0, 0, 0, 0.4),
-                inset 0 1px 0 rgba(255, 255, 255, 0.05);
-        }
-        .board {
-            display: grid;
-            grid-template-columns: repeat(8, var(--gem-size));
-            grid-template-rows: repeat(8, var(--gem-size));
-            gap: var(--gap);
-        }
+        .board-wrapper { position: relative; background: rgba(0,0,0,0.3); border-radius: 20px; padding: var(--board-pad); box-shadow: 0 20px 60px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.05); }
+        .board { display: grid; grid-template-columns: repeat(8, var(--gem-size)); grid-template-rows: repeat(8, var(--gem-size)); gap: var(--gap); position: relative; z-index: 2; }
 
-        /* 宝石（emoji 水果） */
         .cell {
-            width: var(--gem-size);
-            height: var(--gem-size);
-            border-radius: 22%;
-            cursor: pointer;
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: calc(var(--gem-size) * 0.7);
-            line-height: 1;
-            background: rgba(255, 255, 255, 0.08);
+            width: var(--gem-size); height: var(--gem-size);
+            border-radius: 22%; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            font-size: calc(var(--gem-size) * 0.7); line-height: 1;
+            background: rgba(255,255,255,0.08);
             backdrop-filter: blur(4px);
-            border: 1.5px solid rgba(255, 255, 255, 0.12);
-            transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.25s ease, background 0.12s ease;
-            user-select: none;
-            -webkit-user-select: none;
+            border: 1.5px solid rgba(255,255,255,0.12);
+            transition: transform 0.12s ease, opacity 0.25s ease, background 0.12s ease, border-color 0.12s ease;
         }
-        .cell:active {
-            transform: scale(0.85);
-        }
+        .cell:active { transform: scale(0.85); }
+
+        /* 滑动拖拽中的cell */
+        .cell.dragging { opacity: 0.5; transform: scale(0.9); z-index: 3; }
 
         .cell.selected {
             transform: scale(1.15);
-            background: rgba(255, 255, 255, 0.2);
-            border-color: rgba(255, 255, 255, 0.5);
-            box-shadow: 0 0 24px rgba(255, 255, 255, 0.7), 0 0 48px rgba(255, 215, 0, 0.4);
-            z-index: 2;
-            animation: pulse 0.6s ease-in-out infinite;
+            background: rgba(255,255,255,0.2); border-color: rgba(255,255,255,0.5);
+            box-shadow: 0 0 24px rgba(255,255,255,0.7), 0 0 48px rgba(255,215,0,0.4);
+            z-index: 2; animation: pulse 0.6s ease-in-out infinite;
         }
-        @keyframes pulse {
-            0%, 100% { box-shadow: 0 0 24px rgba(255, 255, 255, 0.7), 0 0 48px rgba(255, 215, 0, 0.4); }
-            50% { box-shadow: 0 0 36px rgba(255, 255, 255, 0.9), 0 0 64px rgba(255, 215, 0, 0.6); }
+        @keyframes pulse { 0%,100%{box-shadow:0 0 24px rgba(255,255,255,0.7),0 0 48px rgba(255,215,0,0.4)} 50%{box-shadow:0 0 36px rgba(255,255,255,0.9),0 0 64px rgba(255,215,0,0.6)} }
+
+        /* 炸弹宝石 */
+        .cell.bomb-gem {
+            background: rgba(255,60,30,0.22) !important;
+            border-color: rgba(255,60,30,0.6) !important;
+            font-size: calc(var(--gem-size) * 0.75);
+            box-shadow: 0 0 16px rgba(255,60,30,0.5), 0 0 32px rgba(255,160,30,0.3) !important;
+            animation: bomb-glow 0.5s ease-in-out infinite;
+        }
+        @keyframes bomb-glow {
+            0%,100% { box-shadow: 0 0 16px rgba(255,60,30,0.5), 0 0 32px rgba(255,160,30,0.3); }
+            50% { box-shadow: 0 0 28px rgba(255,60,30,0.8), 0 0 52px rgba(255,160,30,0.5); }
         }
 
-        .cell.matched {
-            animation: pop-out 0.4s ease-out forwards;
-        }
-        @keyframes pop-out {
-            0% { transform: scale(1); opacity: 1; }
-            40% { transform: scale(1.35); opacity: 0.7; }
-            100% { transform: scale(0); opacity: 0; }
-        }
-
-        .cell.drop-in {
-            animation: drop-in 0.3s ease-out;
-        }
-        @keyframes drop-in {
-            0% { transform: translateY(calc(var(--drop-dist, -60) * 1px)); opacity: 0; }
-            60% { transform: translateY(4px); opacity: 1; }
-            100% { transform: translateY(0); opacity: 1; }
-        }
-
-        .cell.hint-glow {
-            animation: hint-blink 0.7s ease-in-out 3;
-        }
-        @keyframes hint-blink {
-            0%, 100% { filter: brightness(1); }
-            50% { filter: brightness(1.8); }
-        }
-
-        /* 表情 emoji 底色 */
-        .gem-0 { background: rgba(255, 215, 0, 0.18);   border-color: rgba(255, 215, 0, 0.4); }   /* 😊 金色 */
-        .gem-1 { background: rgba(255, 160, 60, 0.18);  border-color: rgba(255, 160, 60, 0.4); }  /* 😂 暖橙 */
-        .gem-2 { background: rgba(255, 105, 180, 0.18); border-color: rgba(255, 105, 180, 0.4); } /* 🥰 粉色 */
-        .gem-3 { background: rgba(100, 200, 255, 0.18); border-color: rgba(100, 200, 255, 0.4); } /* 😎 天蓝 */
-        .gem-4 { background: rgba(160, 120, 255, 0.18); border-color: rgba(160, 120, 255, 0.4); } /* 🤩 紫色 */
-        .gem-5 { background: rgba(120, 255, 180, 0.18); border-color: rgba(120, 255, 180, 0.4); } /* 😇 绿色 */
-
-        /* 按钮 */
-        .btn {
-            padding: 12px 28px;
-            border: none;
-            border-radius: 25px;
-            font-size: 15px;
-            font-weight: 700;
-            cursor: pointer;
-            letter-spacing: 1px;
-            transition: all 0.25s;
-            color: white;
-            background: linear-gradient(135deg, #f093fb, #f5576c);
-            box-shadow: 0 6px 20px rgba(245, 87, 108, 0.4);
-        }
-        .btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 30px rgba(245, 87, 108, 0.5);
-        }
-        .btn:active {
-            transform: translateY(0);
-            box-shadow: 0 4px 12px rgba(245, 87, 108, 0.3);
-        }
-
-        /* 浮动加分 */
-        .float-score {
+        /* 炸弹爆炸波纹 */
+        .bomb-shockwave {
             position: fixed;
             pointer-events: none;
-            font-weight: 900;
-            font-size: 22px;
-            color: #f9ca24;
-            animation: float-up 0.8s ease-out forwards;
-            z-index: 10;
-            text-shadow: 0 0 10px rgba(249, 202, 36, 0.6);
+            border: 3px solid rgba(255,160,30,0.9);
+            border-radius: 50%;
+            z-index: 50;
+            animation: shockwave 0.6s ease-out forwards;
         }
-        @keyframes float-up {
-            0% { transform: translateY(0) scale(0.5); opacity: 1; }
-            100% { transform: translateY(-60px) scale(1.3); opacity: 0; }
+        @keyframes shockwave {
+            0% { width: 0; height: 0; opacity: 1; transform: translate(-50%, -50%); }
+            100% { width: 300px; height: 300px; opacity: 0; transform: translate(-50%, -50%); }
         }
 
-        /* 响应式 */
+        .cell.matched { animation: pop-out 0.4s ease-out forwards; }
+        @keyframes pop-out { 0%{transform:scale(1);opacity:1} 40%{transform:scale(1.35);opacity:0.7} 100%{transform:scale(0);opacity:0} }
+        .cell.matched-bomb { animation: bomb-pop 0.55s ease-out forwards; }
+        @keyframes bomb-pop {
+            0%{transform:scale(1);opacity:1}
+            30%{transform:scale(1.6);opacity:0.8}
+            100%{transform:scale(0);opacity:0}
+        }
+
+        .cell.drop-in { animation: drop-in 0.3s ease-out; }
+        @keyframes drop-in { 0%{transform:translateY(calc(var(--drop-dist,-60)*1px));opacity:0} 60%{transform:translateY(4px);opacity:1} 100%{transform:translateY(0);opacity:1} }
+
+        /* 表情 emoji 底色 */
+        .gem-0 { background: rgba(255,215,0,0.18); border-color: rgba(255,215,0,0.4); }
+        .gem-1 { background: rgba(255,160,60,0.18); border-color: rgba(255,160,60,0.4); }
+        .gem-2 { background: rgba(255,105,180,0.18); border-color: rgba(255,105,180,0.4); }
+        .gem-3 { background: rgba(100,200,255,0.18); border-color: rgba(100,200,255,0.4); }
+        .gem-4 { background: rgba(160,120,255,0.18); border-color: rgba(160,120,255,0.4); }
+        .gem-5 { background: rgba(120,255,180,0.18); border-color: rgba(120,255,180,0.4); }
+
+        /* === 烟花粒子 === */
+        #fireworksLayer {
+            position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            pointer-events: none; z-index: 100;
+        }
+        .firework-particle {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        @keyframes particle-small { 0%{opacity:1;transform:translate(0,0) scale(1)} 100%{opacity:0;transform:translate(var(--tx),var(--ty)) scale(0)} }
+        @keyframes particle-big   { 0%{opacity:1;transform:translate(0,0) scale(1.6)} 100%{opacity:0;transform:translate(var(--tx),var(--ty)) scale(0)} }
+
+        /* 烟花闪光 */
+        .firework-flash {
+            position: absolute; border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,255,255,0.9), transparent);
+            pointer-events: none;
+            animation: flash 0.35s ease-out forwards;
+        }
+        @keyframes flash { 0%{opacity:1;transform:scale(0)} 100%{opacity:0;transform:scale(1)} }
+
+        .btn {
+            padding: 12px 28px; border: none; border-radius: 25px;
+            font-size: 15px; font-weight: 700; cursor: pointer; letter-spacing: 1px;
+            transition: all 0.25s; color: white;
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            box-shadow: 0 6px 20px rgba(245,87,108,0.4);
+        }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(245,87,108,0.5); }
+        .btn:active { transform: translateY(0); box-shadow: 0 4px 12px rgba(245,87,108,0.3); }
+
+        .float-score {
+            position: fixed; pointer-events: none; font-weight: 900; font-size: 22px;
+            color: #f9ca24; animation: float-up 0.8s ease-out forwards; z-index: 50;
+            text-shadow: 0 0 10px rgba(249,202,36,0.6);
+        }
+        @keyframes float-up { 0%{transform:translateY(0) scale(0.5);opacity:1} 100%{transform:translateY(-60px) scale(1.3);opacity:0} }
+
         @media (max-width: 480px) {
-            .title { font-size: 24px; letter-spacing: 2px; }
-            .container { gap: 10px; padding: 8px; }
-            .score-box { padding: 8px 14px; min-width: 60px; }
-            .score-value { font-size: 20px; }
+            .title { font-size: 22px; letter-spacing: 2px; }
+            .container { gap: 8px; padding: 8px; }
+            .score-box { padding: 6px 12px; min-width: 56px; }
+            .score-value { font-size: 18px; }
         }
     </style>
 </head>
 <body>
 
-    <!-- 星空背景 -->
     <div class="stars" id="stars"></div>
+    <div id="fireworksLayer"></div>
 
-    <!-- 游戏主体 -->
     <div class="container">
         <div class="title">😈 Emoji Killer 😈</div>
 
@@ -269,7 +187,7 @@
 
         <div class="combo-text" id="comboText"></div>
 
-        <div class="board-wrapper">
+        <div class="board-wrapper" id="boardWrapper">
             <div class="board" id="board"></div>
         </div>
 
@@ -277,49 +195,48 @@
     </div>
 
     <script>
-        // ============ 游戏核心逻辑 ============
-
+        // ============ 常量 ============
         const ROWS = 8;
         const COLS = 8;
         const GEM_TYPES = 6;
         const MATCH_MIN = 3;
+        const SWIPE_THRESHOLD = 18; // 滑动最低像素
 
-        // Emoji 映射：每种宝石类型对应一个表情
         const GEM_EMOJI = ['🥹', '🙃', '🥸', '🤪', '🤯', '🥴'];
 
-        // 游戏状态
-        let board = [];
+        // ============ 游戏状态 ============
+        let board = [];        // board[r][c] = type (0-5) or -1 (空)
+        let specials = [];     // specials[r][c] = null | 'bomb'
         let score = 0;
         let comboCount = 0;
         let moveCount = 0;
-        let selectedCell = null; // { row, col }
+        let selectedCell = null;
         let isProcessing = false;
 
-        // 连击文字
+        // 滑动状态
+        let dragStartRow = -1, dragStartCol = -1;
+        let dragStartX = 0, dragStartY = 0;
+        let dragTargetRow = -1, dragTargetCol = -1;
+
         const COMBO_MESSAGES = {
-            1: '',
-            2: '不错！👍',
-            3: '很棒！🔥',
-            4: '太厉害了！💥',
-            5: '无敌连击！🌟',
-            6: '神仙操作！👑',
+            1:'', 2:'不错！👍', 3:'很棒！🔥', 4:'太厉害了！💥', 5:'无敌连击！🌟', 6:'神仙操作！👑',
         };
 
         // ============ 初始化 ============
-
         function createBoard() {
             board = [];
+            specials = [];
             for (let r = 0; r < ROWS; r++) {
                 board[r] = [];
+                specials[r] = [];
                 for (let c = 0; c < COLS; c++) {
+                    specials[r][c] = null;
                     let type;
                     do {
                         type = Math.floor(Math.random() * GEM_TYPES);
                     } while (
-                        // 横向：避免前两个相同
-                        (c >= 2 && board[r][c - 1] === type && board[r][c - 2] === type) ||
-                        // 纵向：避免上两个相同
-                        (r >= 2 && board[r - 1][c] === type && board[r - 2][c] === type)
+                        (c >= 2 && board[r][c-1] === type && board[r][c-2] === type) ||
+                        (r >= 2 && board[r-1][c] === type && board[r-2][c] === type)
                     );
                     board[r][c] = type;
                 }
@@ -327,51 +244,31 @@
         }
 
         function initGame() {
-            score = 0;
-            comboCount = 0;
-            moveCount = 0;
-            selectedCell = null;
-            isProcessing = false;
+            score = 0; comboCount = 0; moveCount = 0;
+            selectedCell = null; isProcessing = false;
+            dragStartRow = dragStartCol = dragTargetRow = dragTargetCol = -1;
             createBoard();
-            updateUI();
-            renderBoard();
+            updateUI(); renderBoard();
         }
 
         // ============ 渲染 ============
-
         function renderBoard() {
             const boardEl = document.getElementById('board');
             boardEl.innerHTML = '';
-
             for (let r = 0; r < ROWS; r++) {
                 for (let c = 0; c < COLS; c++) {
                     const cell = document.createElement('div');
                     const gemType = board[r][c];
+                    const isBomb = specials[r][c] === 'bomb';
+
                     cell.className = `cell gem-${gemType}`;
-                    cell.textContent = GEM_EMOJI[gemType];
+                    if (isBomb) cell.classList.add('bomb-gem');
+                    cell.textContent = isBomb ? '💣' : GEM_EMOJI[gemType];
                     cell.dataset.row = r;
                     cell.dataset.col = c;
 
-                    // 点击事件（桌面）
-                    cell.addEventListener('click', () => onCellClick(r, c));
-                    // 触摸事件（移动端）
-                    cell.addEventListener('touchend', (e) => {
-                        e.preventDefault();
-                        onCellClick(r, c);
-                    });
-
                     boardEl.appendChild(cell);
                 }
-            }
-        }
-
-        function updateCellContent(row, col, extraClass) {
-            const cell = document.querySelector(`.cell[data-row="${row}"][data-col="${col}"]`);
-            if (cell) {
-                const gemType = board[row][col];
-                cell.className = `cell gem-${gemType}`;
-                cell.textContent = GEM_EMOJI[gemType];
-                if (extraClass) cell.classList.add(extraClass);
             }
         }
 
@@ -385,86 +282,175 @@
             document.getElementById('moves').textContent = moveCount;
         }
 
-        // ============ 点击处理 ============
+        // ============ 滑动 / 点击 双模式 ============
+        function setupInput() {
+            const boardEl = document.getElementById('board');
 
+            // === 鼠标/触摸 按下 ===
+            function onPointerDown(e) {
+                if (isProcessing) return;
+                e.preventDefault();
+                const pos = getCellFromEvent(e);
+                if (!pos) return;
+                dragStartRow = pos.row;
+                dragStartCol = pos.col;
+                dragTargetRow = pos.row;
+                dragTargetCol = pos.col;
+                const pt = getEventPoint(e);
+                dragStartX = pt.x;
+                dragStartY = pt.y;
+                // 视觉反馈
+                if (selectedCell) deselectCell();
+                const el = getCellElement(pos.row, pos.col);
+                if (el) el.classList.add('dragging');
+            }
+
+            // === 鼠标/触摸 移动 ===
+            function onPointerMove(e) {
+                if (dragStartRow < 0 || isProcessing) return;
+                e.preventDefault();
+                const pt = getEventPoint(e);
+                const dx = pt.x - dragStartX;
+                const dy = pt.y - dragStartY;
+                const absDx = Math.abs(dx);
+                const absDy = Math.abs(dy);
+
+                if (absDx < SWIPE_THRESHOLD && absDy < SWIPE_THRESHOLD) {
+                    // 还没达到阈值：清除之前的目标
+                    if (dragTargetRow !== dragStartRow || dragTargetCol !== dragStartCol) {
+                        const oldEl = getCellElement(dragTargetRow, dragTargetCol);
+                        if (oldEl && (dragTargetRow !== dragStartRow || dragTargetCol !== dragStartCol)) oldEl.classList.remove('dragging');
+                    }
+                    dragTargetRow = dragStartRow;
+                    dragTargetCol = dragStartCol;
+                    return;
+                }
+
+                // 确定滑动方向
+                let newTargetRow = dragStartRow, newTargetCol = dragStartCol;
+                if (absDx > absDy) {
+                    // 水平滑动
+                    newTargetCol = dx > 0 ? Math.min(COLS-1, dragStartCol+1) : Math.max(0, dragStartCol-1);
+                } else {
+                    // 垂直滑动
+                    newTargetRow = dy > 0 ? Math.min(ROWS-1, dragStartRow+1) : Math.max(0, dragStartRow-1);
+                }
+
+                if (newTargetRow !== dragTargetRow || newTargetCol !== dragTargetCol) {
+                    // 移除旧目标高亮
+                    const oldEl = getCellElement(dragTargetRow, dragTargetCol);
+                    if (oldEl && (dragTargetRow !== dragStartRow || dragTargetCol !== dragStartCol)) oldEl.classList.remove('dragging');
+                    // 添加新目标高亮
+                    const newEl = getCellElement(newTargetRow, newTargetCol);
+                    if (newEl && (newTargetRow !== dragStartRow || newTargetCol !== dragStartCol)) newEl.classList.add('dragging');
+                    dragTargetRow = newTargetRow;
+                    dragTargetCol = newTargetCol;
+                }
+            }
+
+            // === 鼠标/触摸 释放 ===
+            function onPointerUp(e) {
+                if (isProcessing) { cleanDrag(); return; }
+                e.preventDefault();
+
+                const startEl = getCellElement(dragStartRow, dragStartCol);
+                if (startEl) startEl.classList.remove('dragging');
+                const targetEl = getCellElement(dragTargetRow, dragTargetCol);
+                if (targetEl) targetEl.classList.remove('dragging');
+
+                const pt = getEventPoint(e);
+                const dx = pt.x - dragStartX;
+                const dy = pt.y - dragStartY;
+                const dist = Math.sqrt(dx*dx + dy*dy);
+
+                if (dist < SWIPE_THRESHOLD && dragStartRow >= 0) {
+                    // 没有滑动：当作点击
+                    const sRow = dragStartRow, sCol = dragStartCol;
+                    cleanDrag();
+                    onCellClick(sRow, sCol);
+                } else if (dragStartRow >= 0 && dragTargetRow >= 0 &&
+                           (dragTargetRow !== dragStartRow || dragTargetCol !== dragStartCol)) {
+                    // 有滑动：交换
+                    const sr = dragStartRow, sc = dragStartCol;
+                    const tr = dragTargetRow, tc = dragTargetCol;
+                    cleanDrag();
+                    trySwap(sr, sc, tr, tc);
+                } else {
+                    cleanDrag();
+                }
+            }
+
+            function getCellFromEvent(e) {
+                const el = document.elementFromPoint(
+                    (e.touches ? e.touches[0].clientX : e.clientX) || 0,
+                    (e.touches ? e.touches[0].clientY : e.clientY) || 0
+                );
+                if (!el) return null;
+                const cell = el.closest('.cell');
+                if (!cell) return null;
+                const row = parseInt(cell.dataset.row);
+                const col = parseInt(cell.dataset.col);
+                return isNaN(row) ? null : { row, col };
+            }
+
+            function getEventPoint(e) {
+                return {
+                    x: (e.touches ? e.touches[0].clientX : e.clientX) || 0,
+                    y: (e.touches ? e.touches[0].clientY : e.clientY) || 0,
+                };
+            }
+
+            function cleanDrag() {
+                dragStartRow = dragStartCol = dragTargetRow = dragTargetCol = -1;
+            }
+
+            // 绑定事件
+            boardEl.addEventListener('mousedown', onPointerDown);
+            boardEl.addEventListener('mousemove', onPointerMove);
+            boardEl.addEventListener('mouseup', onPointerUp);
+            boardEl.addEventListener('mouseleave', onPointerUp);
+
+            boardEl.addEventListener('touchstart', onPointerDown, { passive: false });
+            boardEl.addEventListener('touchmove', onPointerMove, { passive: false });
+            boardEl.addEventListener('touchend', onPointerUp);
+            boardEl.addEventListener('touchcancel', onPointerUp);
+        }
+
+        // ============ 点击处理（保留作为fallback） ============
         function onCellClick(row, col) {
             if (isProcessing) return;
+            if (selectedCell === null) { selectCell(row, col); return; }
 
-            // 如果没有选中的宝石
-            if (selectedCell === null) {
-                selectCell(row, col);
-                return;
-            }
+            const sr = selectedCell.row, sc = selectedCell.col;
+            if (sr === row && sc === col) { deselectCell(); return; }
 
-            const selRow = selectedCell.row;
-            const selCol = selectedCell.col;
-
-            // 点击同一个宝石：取消选中
-            if (selRow === row && selCol === col) {
-                deselectCell();
-                return;
-            }
-
-            // 检查是否相邻（上下左右）
-            const isAdjacent =
-                (Math.abs(selRow - row) === 1 && selCol === col) ||
-                (Math.abs(selCol - col) === 1 && selRow === row);
-
-            if (isAdjacent) {
-                // 执行交换
-                deselectCell();
-                trySwap(selRow, selCol, row, col);
-            } else {
-                // 不相邻：选择新的宝石
-                deselectCell();
-                selectCell(row, col);
-            }
+            const isAdjacent = (Math.abs(sr-row)===1 && sc===col) || (Math.abs(sc-col)===1 && sr===row);
+            if (isAdjacent) { deselectCell(); trySwap(sr, sc, row, col); }
+            else { deselectCell(); selectCell(row, col); }
         }
 
-        function selectCell(row, col) {
-            selectedCell = { row, col };
-            const el = getCellElement(row, col);
-            if (el) el.classList.add('selected');
-        }
-
+        function selectCell(row, col) { selectedCell = { row, col }; const el = getCellElement(row, col); if (el) el.classList.add('selected'); }
         function deselectCell() {
-            if (selectedCell) {
-                const el = getCellElement(selectedCell.row, selectedCell.col);
-                if (el) el.classList.remove('selected');
-                selectedCell = null;
-            }
+            if (selectedCell) { const el = getCellElement(selectedCell.row, selectedCell.col); if (el) el.classList.remove('selected'); selectedCell = null; }
         }
 
         // ============ 交换逻辑 ============
-
         async function trySwap(r1, c1, r2, c2) {
             isProcessing = true;
-
-            // 执行交换
-            swapBoard(r1, c1, r2, c2);
+            swapAll(r1, c1, r2, c2);
             renderBoard();
 
-            // 检查是否有匹配
             const matches = findMatches();
-
             if (matches.size > 0) {
-                // 合法移动
-                moveCount++;
-                comboCount = 0;
+                moveCount++; comboCount = 0;
                 await processMatches(matches);
             } else {
-                // 非法移动：换回来
                 await sleep(150);
-                swapBoard(r1, c1, r2, c2);
+                swapAll(r1, c1, r2, c2);
                 renderBoard();
-                // 抖动提示
                 shakeBoard();
             }
-
-            updateUI();
-            isProcessing = false;
-
-            // 检查是否还有可用的移动
+            updateUI(); isProcessing = false;
             if (!hasValidMoves()) {
                 await sleep(300);
                 shuffleBoardUntilValid();
@@ -473,62 +459,138 @@
             }
         }
 
-        function swapBoard(r1, c1, r2, c2) {
-            const temp = board[r1][c1];
-            board[r1][c1] = board[r2][c2];
-            board[r2][c2] = temp;
+        function swapAll(r1, c1, r2, c2) {
+            [board[r1][c1], board[r2][c2]] = [board[r2][c2], board[r1][c1]];
+            [specials[r1][c1], specials[r2][c2]] = [specials[r2][c2], specials[r1][c1]];
         }
 
         function shakeBoard() {
             const boardEl = document.getElementById('board');
-            boardEl.style.animation = 'none';
-            boardEl.offsetHeight; // reflow
+            boardEl.style.animation = 'none'; void boardEl.offsetHeight;
             boardEl.style.animation = 'shake 0.35s ease';
             setTimeout(() => { boardEl.style.animation = ''; }, 350);
         }
 
         // ============ 匹配检测 ============
-
         function findMatches() {
             const matches = new Set();
-
-            // 横向检测
             for (let r = 0; r < ROWS; r++) {
                 for (let c = 0; c <= COLS - MATCH_MIN; c++) {
-                    const type = board[r][c];
-                    if (type === -1) continue;
+                    const t = board[r][c];
+                    if (t < 0) continue;
                     let len = 1;
-                    while (c + len < COLS && board[r][c + len] === type) len++;
-                    if (len >= MATCH_MIN) {
-                        for (let i = 0; i < len; i++) {
-                            matches.add(`${r},${c + i}`);
-                        }
-                        c += len - 1;
-                    }
+                    while (c+len < COLS && board[r][c+len] === t) len++;
+                    if (len >= MATCH_MIN) { for (let i=0; i<len; i++) matches.add(`${r},${c+i}`); c += len-1; }
                 }
             }
-
-            // 纵向检测
             for (let c = 0; c < COLS; c++) {
                 for (let r = 0; r <= ROWS - MATCH_MIN; r++) {
-                    const type = board[r][c];
-                    if (type === -1) continue;
+                    const t = board[r][c];
+                    if (t < 0) continue;
                     let len = 1;
-                    while (r + len < ROWS && board[r + len][c] === type) len++;
-                    if (len >= MATCH_MIN) {
-                        for (let i = 0; i < len; i++) {
-                            matches.add(`${r + i},${c}`);
-                        }
-                        r += len - 1;
-                    }
+                    while (r+len < ROWS && board[r+len][c] === t) len++;
+                    if (len >= MATCH_MIN) { for (let i=0; i<len; i++) matches.add(`${r+i},${c}`); r += len-1; }
                 }
             }
-
             return matches;
         }
 
-        // ============ 处理匹配（消除 + 下落 + 填充 + 连锁） ============
+        // 把扁平 matches Set 拆成连通组
+        function findMatchGroups(matches) {
+            const positions = [...matches].map(k => k.split(',').map(Number));
+            const matchSet = new Set(matches);
+            const visited = new Set();
+            const groups = [];
+            for (const [r, c] of positions) {
+                const key = `${r},${c}`;
+                if (visited.has(key)) continue;
+                const group = [];
+                const queue = [[r, c]];
+                visited.add(key);
+                while (queue.length > 0) {
+                    const [cr, cc] = queue.shift();
+                    group.push([cr, cc]);
+                    for (const [nr, nc] of [[cr-1,cc],[cr+1,cc],[cr,cc-1],[cr,cc+1]]) {
+                        const nk = `${nr},${nc}`;
+                        if (matchSet.has(nk) && !visited.has(nk)) { visited.add(nk); queue.push([nr, nc]); }
+                    }
+                }
+                groups.push(group);
+            }
+            return groups;
+        }
 
+        function getGroupCenter(group) {
+            let sr=0, sc=0;
+            for (const [r,c] of group) { sr+=r; sc+=c; }
+            return { row: sr/group.length, col: sc/group.length };
+        }
+
+        function getCellScreenPos(row, col) {
+            const el = getCellElement(row, col);
+            if (el) { const r = el.getBoundingClientRect(); return { x: r.left+r.width/2, y: r.top+r.height/2 }; }
+            const boardEl = document.getElementById('board');
+            const br = boardEl.getBoundingClientRect();
+            const gs = br.width / COLS;
+            return { x: br.left + col*gs + gs/2, y: br.top + row*gs + gs/2 };
+        }
+
+        // ============ 烟花 ============
+        function spawnFireworks(screenX, screenY, particleCount, size) {
+            const colors = ['#ff6b6b','#feca57','#48dbfb','#ff9ff3','#54a0ff','#5f27cd','#ff9f43','#00d2d3','#f368e0','#ff6348','#7bed9f','#eccc68'];
+            const container = document.getElementById('fireworksLayer');
+
+            // 中心闪光
+            const flash = document.createElement('div');
+            flash.className = 'firework-flash';
+            flash.style.cssText = `left:${screenX}px;top:${screenY}px;width:${size==='big'?80:50}px;height:${size==='big'?80:50}px;transform:translate(-50%,-50%);`;
+            container.appendChild(flash);
+            setTimeout(() => flash.remove(), 400);
+
+            // 粒子
+            for (let i = 0; i < particleCount; i++) {
+                const p = document.createElement('div');
+                p.className = 'firework-particle';
+                const angle = (Math.PI*2*i)/particleCount + (Math.random()-0.5)*0.3;
+                const dist = (size==='big' ? 35 : 22) + Math.random() * (size==='big'?90:55);
+                const tx = Math.cos(angle)*dist;
+                const ty = Math.sin(angle)*dist;
+                const psize = (size==='big'?3:2) + Math.random()*(size==='big'?5:4);
+                const color = colors[Math.floor(Math.random()*colors.length)];
+                const animName = size==='big' ? 'particle-big' : 'particle-small';
+                const dur = (size==='big'?0.6:0.4) + Math.random()*0.3;
+
+                p.style.cssText = `
+                    left:${screenX}px;top:${screenY}px;
+                    width:${psize}px;height:${psize}px;
+                    background:${color};box-shadow:0 0 ${psize+2}px ${color};
+                    --tx:${tx}px;--ty:${ty}px;
+                    animation:${animName} ${dur}s ease-out forwards;
+                `;
+                container.appendChild(p);
+                setTimeout(() => p.remove(), dur*1000+100);
+            }
+        }
+
+        function spawnBombExplosion(screenX, screenY) {
+            const container = document.getElementById('fireworksLayer');
+
+            // 冲击波
+            const wave = document.createElement('div');
+            wave.className = 'bomb-shockwave';
+            wave.style.cssText = `left:${screenX}px;top:${screenY}px;`;
+            container.appendChild(wave);
+            setTimeout(() => wave.remove(), 700);
+
+            // 超大烟花
+            spawnFireworks(screenX, screenY, 80, 'big');
+
+            // 额外延迟爆发
+            setTimeout(() => spawnFireworks(screenX+15, screenY-10, 40, 'big'), 150);
+            setTimeout(() => spawnFireworks(screenX-15, screenY+10, 40, 'big'), 250);
+        }
+
+        // ============ 处理匹配（烟花 + 炸弹 + 连锁） ============
         async function processMatches(initialMatches) {
             let matches = initialMatches;
             let chainCount = 0;
@@ -537,113 +599,135 @@
                 chainCount++;
                 comboCount = chainCount;
 
-                // 计分
-                const points = matches.size * 10 * chainCount;
-                score += points;
-
-                // 显示消除动画
-                animateMatches(matches);
-
-                // 浮动加分
-                if (matches.size > 0) {
-                    const midMatch = getMatchCenter(matches);
-                    showFloatScore(midMatch.x, midMatch.y, points);
+                // --- 炸弹引爆检测 ---
+                let bombExplosions = new Set();
+                for (const key of matches) {
+                    const [r, c] = key.split(',').map(Number);
+                    if (specials[r] && specials[r][c] === 'bomb') {
+                        // 引爆：清除 3x3 区域
+                        for (let dr = -2; dr <= 2; dr++) {
+                            for (let dc = -2; dc <= 2; dc++) {
+                                const ar = r+dr, ac = c+dc;
+                                if (ar>=0 && ar<ROWS && ac>=0 && ac<COLS && board[ar][ac]>=0) {
+                                    bombExplosions.add(`${ar},${ac}`);
+                                }
+                            }
+                        }
+                        specials[r][c] = null; // 炸弹已引爆
+                        // 炸弹爆炸烟花
+                        const bpos = getCellScreenPos(r, c);
+                        spawnBombExplosion(bpos.x, bpos.y);
+                    }
                 }
 
-                // 显示连击文字
-                const comboMsg = COMBO_MESSAGES[Math.min(chainCount, 6)] || COMBO_MESSAGES[6];
-                document.getElementById('comboText').textContent =
-                    chainCount >= 2 ? `${chainCount}连击！${comboMsg}` : '';
+                // 合并炸弹爆炸区域
+                if (bombExplosions.size > 0) {
+                    matches = new Set([...matches, ...bombExplosions]);
+                }
+
+                // --- 找出匹配组，计算烟花和炸弹 ---
+                const groups = findMatchGroups(matches);
+                const finalMatches = new Set(matches); // 最终要消除的
+
+                for (const group of groups) {
+                    const gsize = group.length;
+                    const center = getGroupCenter(group);
+                    const screenPos = getCellScreenPos(Math.round(center.row), Math.round(center.col));
+
+                    if (gsize === 3) {
+                        // 小烟花
+                        spawnFireworks(screenPos.x, screenPos.y, 22, 'small');
+                    } else if (gsize >= 4) {
+                        // 大烟花
+                        spawnFireworks(screenPos.x, screenPos.y, 55, 'big');
+                        // 创建炸弹：保留 group 中一个位置不消除，变成炸弹
+                        const bombIdx = Math.floor(group.length / 2); // 中间位置
+                        const [br, bc] = group[bombIdx];
+                        finalMatches.delete(`${br},${bc}`);
+                        // 标记为炸弹
+                        // 注意：此时可能已经被 bombExplosions 标记了，需要保留type
+                        // 炸弹会在下一轮匹配中被检测到
+                        // 我们不移除它，在 applyGravity/fill 之前标记
+                    }
+                }
+
+                // 计分
+                const points = finalMatches.size * 10 * chainCount;
+                score += points;
+                const mid = getMatchCenter(finalMatches);
+                const midPos = getCellScreenPos(Math.round(mid.row), Math.round(mid.col));
+                if (finalMatches.size > 0) showFloatScore(midPos.x, midPos.y, points);
+
+                // 连击文字
+                const cMsg = COMBO_MESSAGES[Math.min(chainCount,6)] || COMBO_MESSAGES[6];
+                document.getElementById('comboText').textContent = chainCount>=2 ? `${chainCount}连击！${cMsg}` : '';
                 updateUI();
+
+                // 消除动画
+                for (const key of finalMatches) {
+                    const [r, c] = key.split(',').map(Number);
+                    const el = getCellElement(r, c);
+                    if (el) {
+                        if (specials[r] && specials[r][c] === 'bomb') {
+                            el.classList.add('matched-bomb');
+                        } else {
+                            el.classList.add('matched');
+                        }
+                    }
+                }
 
                 await sleep(350);
 
-                // 移除匹配的宝石
-                for (const key of matches) {
-                    const [r, c] = key.split(',').map(Number);
-                    board[r][c] = -1; // 标记为空
+                // --- 创建炸弹：在 4+ 匹配组中点留一个变炸弹 ---
+                for (const group of groups) {
+                    if (group.length >= 4) {
+                        const bombIdx = Math.floor(group.length / 2);
+                        const [br, bc] = group[bombIdx];
+                        if (board[br][bc] >= 0) {
+                            specials[br][bc] = 'bomb';
+                            // 保留此格不被消除
+                            // finalMatches 已经删掉了它
+                        }
+                    }
                 }
 
-                // 应用重力
+                // 移除 finalMatches 中的宝石
+                for (const key of finalMatches) {
+                    const [r, c] = key.split(',').map(Number);
+                    board[r][c] = -1;
+                    specials[r][c] = null;
+                }
+
+                // 重力 + 填充
                 applyGravity();
-
-                // 填充空位
                 fillEmpty();
-
-                // 重新渲染
                 renderBoard();
                 animateDropIn();
 
                 await sleep(350);
-
-                // 检查新的匹配（连锁）
                 matches = findMatches();
             }
-
             document.getElementById('comboText').textContent = '';
         }
 
+        // 兼容旧函数名
         function getMatchCenter(matches) {
-            let sumR = 0, sumC = 0, count = 0;
-            for (const key of matches) {
-                const [r, c] = key.split(',').map(Number);
-                sumR += r;
-                sumC += c;
-                count++;
-            }
-            return { row: sumR / count, col: sumC / count };
+            let sr=0, sc=0, cnt=0;
+            for (const k of matches) { const [r,c]=k.split(',').map(Number); sr+=r; sc+=c; cnt++; }
+            return { row: sr/cnt, col: sc/cnt };
         }
 
-        function getMatchScreenPos(match) {
-            // 获取第一个匹配宝石的屏幕位置
-            const [r, c] = match.split(',').map(Number);
-            const el = getCellElement(r, c);
-            if (el) {
-                const rect = el.getBoundingClientRect();
-                return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
-            }
-            // fallback
-            const boardEl = document.getElementById('board');
-            const boardRect = boardEl.getBoundingClientRect();
-            const gemSize = boardRect.width / COLS;
-            return {
-                x: boardRect.left + c * gemSize + gemSize / 2,
-                y: boardRect.top + r * gemSize + gemSize / 2,
-            };
-        }
-
-        function animateMatches(matches) {
-            for (const key of matches) {
-                const [r, c] = key.split(',').map(Number);
-                const el = getCellElement(r, c);
-                if (el) el.classList.add('matched');
-            }
-        }
-
-        function animateDropIn() {
-            // 给顶部新生成的宝石添加下落动画
-            for (let r = 0; r < ROWS; r++) {
-                // 简单处理：给上面几行的宝石添加动画
-                const el = getCellElement(r, 0);
-                if (el) {
-                    // 计算大致下落距离
-                    const rowRatio = r / ROWS;
-                    el.style.setProperty('--drop-dist', -(40 + rowRatio * 120));
-                    el.classList.add('drop-in');
-                    setTimeout(() => el.classList.remove('drop-in'), 300);
-                }
-            }
-        }
-
+        // ============ 重力 + 填充 ============
         function applyGravity() {
             for (let c = 0; c < COLS; c++) {
-                // 从底部往上扫描，将非空宝石移到底部
-                let writeRow = ROWS - 1;
-                for (let r = ROWS - 1; r >= 0; r--) {
-                    if (board[r][c] !== -1) {
+                let writeRow = ROWS-1;
+                for (let r = ROWS-1; r >= 0; r--) {
+                    if (board[r][c] >= 0) {
                         if (writeRow !== r) {
                             board[writeRow][c] = board[r][c];
+                            specials[writeRow][c] = specials[r][c];
                             board[r][c] = -1;
+                            specials[r][c] = null;
                         }
                         writeRow--;
                     }
@@ -654,31 +738,43 @@
         function fillEmpty() {
             for (let r = 0; r < ROWS; r++) {
                 for (let c = 0; c < COLS; c++) {
-                    if (board[r][c] === -1) {
+                    if (board[r][c] < 0) {
                         board[r][c] = Math.floor(Math.random() * GEM_TYPES);
+                        specials[r][c] = null; // 新生成的不会是炸弹
                     }
                 }
             }
         }
 
-        // ============ 可用移动检测 ============
+        function animateDropIn() {
+            for (let r = 0; r < ROWS; r++) {
+                for (let c = 0; c < COLS; c++) {
+                    const el = getCellElement(r, c);
+                    if (el) {
+                        const rowRatio = r / ROWS;
+                        el.style.setProperty('--drop-dist', -(40 + rowRatio*120));
+                        el.classList.add('drop-in');
+                        setTimeout(() => el.classList.remove('drop-in'), 300);
+                    }
+                }
+            }
+        }
 
+        // ============ 可用移动 ============
         function hasValidMoves() {
             for (let r = 0; r < ROWS; r++) {
                 for (let c = 0; c < COLS; c++) {
-                    // 尝试向右交换
-                    if (c + 1 < COLS) {
-                        swapBoard(r, c, r, c + 1);
-                        const m1 = findMatches();
-                        swapBoard(r, c, r, c + 1);
-                        if (m1.size > 0) return true;
+                    if (c+1 < COLS) {
+                        swapAll(r, c, r, c+1);
+                        const m = findMatches();
+                        swapAll(r, c, r, c+1);
+                        if (m.size > 0) return true;
                     }
-                    // 尝试向下交换
-                    if (r + 1 < ROWS) {
-                        swapBoard(r, c, r + 1, c);
-                        const m2 = findMatches();
-                        swapBoard(r, c, r + 1, c);
-                        if (m2.size > 0) return true;
+                    if (r+1 < ROWS) {
+                        swapAll(r, c, r+1, c);
+                        const m = findMatches();
+                        swapAll(r, c, r+1, c);
+                        if (m.size > 0) return true;
                     }
                 }
             }
@@ -686,141 +782,100 @@
         }
 
         function shuffleBoardUntilValid() {
-            let attempts = 0;
+            let att = 0;
             do {
-                // 随机打乱棋盘
                 const flat = board.flat();
-                for (let i = flat.length - 1; i > 0; i--) {
-                    const j = Math.floor(Math.random() * (i + 1));
+                const flatSpec = specials.flat();
+                for (let i = flat.length-1; i>0; i--) {
+                    const j = Math.floor(Math.random()*(i+1));
                     [flat[i], flat[j]] = [flat[j], flat[i]];
+                    [flatSpec[i], flatSpec[j]] = [flatSpec[j], flatSpec[i]];
                 }
-                for (let r = 0; r < ROWS; r++) {
-                    for (let c = 0; c < COLS; c++) {
-                        board[r][c] = flat[r * COLS + c];
+                for (let r=0; r<ROWS; r++) {
+                    for (let c=0; c<COLS; c++) {
+                        board[r][c] = flat[r*COLS+c];
+                        specials[r][c] = flatSpec[r*COLS+c];
                     }
                 }
-                attempts++;
-            } while (!hasValidMoves() && attempts < 100);
-
-            // 如果还是无效，确保消除初始匹配后有效
-            if (!hasValidMoves()) {
-                initGame();
-            }
+                att++;
+            } while (!hasValidMoves() && att < 100);
+            if (!hasValidMoves()) initGame();
         }
 
         // ============ 浮动效果 ============
-
-        function showFloatScore(screenX, screenY, points) {
+        function showFloatScore(x, y, pts) {
             const el = document.createElement('div');
             el.className = 'float-score';
-            el.textContent = `+${points}`;
-            el.style.left = screenX + 'px';
-            el.style.top = screenY + 'px';
-            el.style.transform = 'translate(-50%, -50%)';
+            el.textContent = `+${pts}`;
+            el.style.cssText = `left:${x}px;top:${y}px;transform:translate(-50%,-50%);`;
             document.body.appendChild(el);
             setTimeout(() => el.remove(), 800);
         }
-
         function showFloatMessage(msg) {
             const el = document.createElement('div');
             el.className = 'float-score';
             el.textContent = msg;
-            el.style.left = '50%';
-            el.style.top = '40%';
-            el.style.transform = 'translate(-50%, -50%)';
-            el.style.fontSize = '28px';
+            el.style.cssText = `left:50%;top:40%;transform:translate(-50%,-50%);font-size:26px;`;
             document.body.appendChild(el);
             setTimeout(() => el.remove(), 1200);
         }
 
-        // ============ 工具函数 ============
-
-        function sleep(ms) {
-            return new Promise(resolve => setTimeout(resolve, ms));
-        }
+        function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
 
         // ============ 星空背景 ============
-
         function createStars() {
-            const container = document.getElementById('stars');
-            const count = 80;
-            let html = '';
-            for (let i = 0; i < count; i++) {
-                const size = Math.random() * 2.5 + 1;
-                const x = Math.random() * 100;
-                const y = Math.random() * 100;
-                const dur = Math.random() * 3 + 2;
-                const delay = Math.random() * 4;
-                html += `<div class="star" style="
-                    width:${size}px; height:${size}px;
-                    left:${x}%; top:${y}%;
-                    --dur:${dur}s; --delay:${delay}s;
-                "></div>`;
+            const c = document.getElementById('stars');
+            let h = '';
+            for (let i=0; i<80; i++) {
+                h += `<div class="star" style="width:${Math.random()*2.5+1}px;height:${Math.random()*2.5+1}px;left:${Math.random()*100}%;top:${Math.random()*100}%;--dur:${Math.random()*3+2}s;--delay:${Math.random()*4}s;"></div>`;
             }
-            container.innerHTML = html;
+            c.innerHTML = h;
         }
 
-        // ============ 键盘快捷键 ============
-
+        // ============ 键盘 ============
         function setupKeyboard() {
             document.addEventListener('keydown', (e) => {
                 if (isProcessing || !selectedCell) return;
-
-                let newRow = selectedCell.row;
-                let newCol = selectedCell.col;
-
+                let nr = selectedCell.row, nc = selectedCell.col;
                 switch (e.key) {
-                    case 'ArrowUp': newRow = Math.max(0, selectedCell.row - 1); break;
-                    case 'ArrowDown': newRow = Math.min(ROWS - 1, selectedCell.row + 1); break;
-                    case 'ArrowLeft': newCol = Math.max(0, selectedCell.col - 1); break;
-                    case 'ArrowRight': newCol = Math.min(COLS - 1, selectedCell.col + 1); break;
+                    case 'ArrowUp': nr=Math.max(0,nr-1); break;
+                    case 'ArrowDown': nr=Math.min(ROWS-1,nr+1); break;
+                    case 'ArrowLeft': nc=Math.max(0,nc-1); break;
+                    case 'ArrowRight': nc=Math.min(COLS-1,nc+1); break;
                     case 'Escape': deselectCell(); return;
                     default: return;
                 }
-
                 e.preventDefault();
-                if (newRow !== selectedCell.row || newCol !== selectedCell.col) {
-                    const sr = selectedCell.row;
-                    const sc = selectedCell.col;
+                if (nr!==selectedCell.row || nc!==selectedCell.col) {
+                    const sr=selectedCell.row, sc=selectedCell.col;
                     deselectCell();
-                    trySwap(sr, sc, newRow, newCol);
+                    trySwap(sr, sc, nr, nc);
                 }
             });
         }
 
         // ============ 启动 ============
-
         function start() {
             createStars();
             initGame();
+            setupInput();
             setupKeyboard();
-            document.getElementById('restartBtn').addEventListener('click', () => {
-                initGame();
-            });
+            document.getElementById('restartBtn').addEventListener('click', () => initGame());
         }
 
-        // CSS shake animation (injected dynamically)
         const shakeStyle = document.createElement('style');
         shakeStyle.textContent = `
             @keyframes shake {
-                0%, 100% { transform: translateX(0); }
-                15% { transform: translateX(-8px); }
-                30% { transform: translateX(8px); }
-                45% { transform: translateX(-6px); }
-                60% { transform: translateX(6px); }
-                75% { transform: translateX(-3px); }
-                90% { transform: translateX(3px); }
+                0%,100%{transform:translateX(0)} 15%{transform:translateX(-8px)} 30%{transform:translateX(8px)}
+                45%{transform:translateX(-6px)} 60%{transform:translateX(6px)} 75%{transform:translateX(-3px)} 90%{transform:translateX(3px)}
             }
         `;
         document.head.appendChild(shakeStyle);
 
-        // 启动！
         start();
-
-        console.log('🎮 消消乐已就绪！');
-        console.log('💡 玩法：点击一个宝石选中，再点击它上下左右的邻居来交换');
-        console.log('💡 三个或更多相同的宝石连成一线就会消除！');
-        console.log('💡 键盘操作：方向键移动选中，Esc取消选中');
+        console.log('🎮 Emoji Killer 已就绪！');
+        console.log('💡 滑动宝石来交换，三个连成一线消除！');
+        console.log('💡 消三个=小烟花 | 消四个=大烟花+💣炸弹 | 炸弹=超大爆炸！');
     </script>
 </body>
 </html>
