@@ -115,27 +115,49 @@
         .gem-4 { background: rgba(160,120,255,0.18); border-color: rgba(160,120,255,0.4); }
         .gem-5 { background: rgba(120,255,180,0.18); border-color: rgba(120,255,180,0.4); }
 
-        /* === 烟花粒子 === */
+        /* === ✨ 烟花粒子 === */
         #fireworksLayer {
             position: fixed; top: 0; left: 0; right: 0; bottom: 0;
             pointer-events: none; z-index: 100;
         }
-        .firework-particle {
+        .sparkle-emoji {
             position: absolute;
-            border-radius: 50%;
             pointer-events: none;
+            font-size: 22px;
+            line-height: 1;
+            text-shadow: 0 0 8px rgba(255,255,200,0.9), 0 0 20px rgba(255,215,0,0.6);
         }
-        @keyframes particle-small { 0%{opacity:1;transform:translate(0,0) scale(1)} 100%{opacity:0;transform:translate(var(--tx),var(--ty)) scale(0)} }
-        @keyframes particle-big   { 0%{opacity:1;transform:translate(0,0) scale(1.6)} 100%{opacity:0;transform:translate(var(--tx),var(--ty)) scale(0)} }
+        .sparkle-emoji.big {
+            font-size: 36px;
+            text-shadow: 0 0 14px rgba(255,255,200,1), 0 0 35px rgba(255,215,0,0.8), 0 0 60px rgba(255,180,0,0.5);
+        }
+        @keyframes sparkle-fly {
+            0%  { opacity:1; transform:translate(0, 0) rotate(0deg)      scale(0.0); }
+            15% { opacity:1; transform:translate(var(--tx15), var(--ty15)) rotate(var(--r,45deg)) scale(1.3); }
+            50% { opacity:1; transform:translate(var(--tx50), var(--ty50)) rotate(calc(var(--r,45deg)*2)) scale(1.0); }
+            85% { opacity:0.7; transform:translate(var(--tx85), var(--ty85)) rotate(calc(var(--r,45deg)*3)) scale(0.5); }
+            100%{ opacity:0; transform:translate(var(--tx), var(--ty)) rotate(calc(var(--r,45deg)*4)) scale(0.0); }
+        }
+        @keyframes sparkle-fly-big {
+            0%  { opacity:1; transform:translate(0, 0) rotate(0deg)      scale(0.0); }
+            10% { opacity:1; transform:translate(var(--tx10), var(--ty10)) rotate(var(--r,60deg)) scale(1.8); }
+            40% { opacity:1; transform:translate(var(--tx40), var(--ty40)) rotate(calc(var(--r,60deg)*2)) scale(1.2); }
+            75% { opacity:0.8; transform:translate(var(--tx75), var(--ty75)) rotate(calc(var(--r,60deg)*3)) scale(0.6); }
+            100%{ opacity:0; transform:translate(var(--tx), var(--ty)) rotate(calc(var(--r,60deg)*4)) scale(0.0); }
+        }
 
-        /* 烟花闪光 */
+        /* 闪光 */
         .firework-flash {
             position: absolute; border-radius: 50%;
-            background: radial-gradient(circle, rgba(255,255,255,0.9), transparent);
+            width: 70px; height: 70px;
+            background: radial-gradient(circle, rgba(255,255,220,1) 0%, rgba(255,255,200,0.6) 30%, transparent 70%);
             pointer-events: none;
-            animation: flash 0.35s ease-out forwards;
+            animation: flash-pop 0.4s ease-out forwards;
         }
-        @keyframes flash { 0%{opacity:1;transform:scale(0)} 100%{opacity:0;transform:scale(1)} }
+        .firework-flash.big {
+            width: 120px; height: 120px;
+        }
+        @keyframes flash-pop { 0%{opacity:1;transform:translate(-50%,-50%) scale(0);} 50%{opacity:0.8;transform:translate(-50%,-50%) scale(1.2);} 100%{opacity:0;transform:translate(-50%,-50%) scale(1.6);} }
 
         .btn {
             padding: 12px 28px; border: none; border-radius: 25px;
@@ -532,40 +554,76 @@
             return { x: br.left + col*gs + gs/2, y: br.top + row*gs + gs/2 };
         }
 
-        // ============ 烟花 ============
-        function spawnFireworks(screenX, screenY, particleCount, size) {
-            const colors = ['#ff6b6b','#feca57','#48dbfb','#ff9ff3','#54a0ff','#5f27cd','#ff9f43','#00d2d3','#f368e0','#ff6348','#7bed9f','#eccc68'];
+        // ============ ✨ Emoji 烟花 ============
+        const SPARKLE_EMOJIS = ['✨', '⭐', '💫', '🌟', '💥', '🎇', '🎆', '💖', '🔥', '⚡'];
+
+        function spawnFireworks(screenX, screenY, count, size) {
             const container = document.getElementById('fireworksLayer');
+            const isBig = size === 'big';
 
             // 中心闪光
             const flash = document.createElement('div');
-            flash.className = 'firework-flash';
-            flash.style.cssText = `left:${screenX}px;top:${screenY}px;width:${size==='big'?80:50}px;height:${size==='big'?80:50}px;transform:translate(-50%,-50%);`;
+            flash.className = 'firework-flash' + (isBig ? ' big' : '');
+            flash.style.cssText = `left:${screenX}px;top:${screenY}px;`;
             container.appendChild(flash);
-            setTimeout(() => flash.remove(), 400);
+            setTimeout(() => flash.remove(), 500);
 
-            // 粒子
-            for (let i = 0; i < particleCount; i++) {
-                const p = document.createElement('div');
-                p.className = 'firework-particle';
-                const angle = (Math.PI*2*i)/particleCount + (Math.random()-0.5)*0.3;
-                const dist = (size==='big' ? 35 : 22) + Math.random() * (size==='big'?90:55);
-                const tx = Math.cos(angle)*dist;
-                const ty = Math.sin(angle)*dist;
-                const psize = (size==='big'?3:2) + Math.random()*(size==='big'?5:4);
-                const color = colors[Math.floor(Math.random()*colors.length)];
-                const animName = size==='big' ? 'particle-big' : 'particle-small';
-                const dur = (size==='big'?0.6:0.4) + Math.random()*0.3;
+            // ✨ emoji 粒子
+            for (let i = 0; i < count; i++) {
+                const el = document.createElement('div');
+                el.className = 'sparkle-emoji' + (isBig ? ' big' : '');
+                el.textContent = SPARKLE_EMOJIS[Math.floor(Math.random() * SPARKLE_EMOJIS.length)];
 
-                p.style.cssText = `
+                const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+                const baseDist = isBig ? 35 : 18;
+                const maxDist = isBig ? 140 : 80;
+                const dist = baseDist + Math.random() * maxDist;
+                const tx = Math.cos(angle) * dist;
+                const ty = Math.sin(angle) * dist - Math.random() * 20; // 略微偏上
+                const rot = Math.random() * 360;
+                const dur = (isBig ? 0.9 : 0.65) + Math.random() * 0.4;
+
+                // 中间关键帧位置（制造曲线感）
+                const tx15 = tx * 0.2 + (Math.random() - 0.5) * 20;
+                const ty15 = ty * 0.2 - 15;
+                const tx50 = tx * 0.55 + (Math.random() - 0.5) * 30;
+                const ty50 = ty * 0.5 - 5;
+                const tx85 = tx * 0.8 + (Math.random() - 0.5) * 15;
+                const ty85 = ty * 0.8 + 5;
+
+                el.style.cssText = `
                     left:${screenX}px;top:${screenY}px;
-                    width:${psize}px;height:${psize}px;
-                    background:${color};box-shadow:0 0 ${psize+2}px ${color};
+                    --tx15:${tx15}px;--ty15:${ty15}px;
+                    --tx50:${tx50}px;--ty50:${ty50}px;
+                    --tx85:${tx85}px;--ty85:${ty85}px;
                     --tx:${tx}px;--ty:${ty}px;
-                    animation:${animName} ${dur}s ease-out forwards;
+                    --r:${rot}deg;
+                    animation:${isBig ? 'sparkle-fly-big' : 'sparkle-fly'} ${dur}s ease-out forwards;
                 `;
-                container.appendChild(p);
-                setTimeout(() => p.remove(), dur*1000+100);
+                container.appendChild(el);
+                setTimeout(() => el.remove(), dur * 1000 + 100);
+            }
+
+            // 额外：中心留下一圈小 ✨
+            if (isBig) {
+                for (let i = 0; i < 8; i++) {
+                    const el = document.createElement('div');
+                    el.className = 'sparkle-emoji big';
+                    el.textContent = '✨';
+                    const a2 = (Math.PI * 2 * i) / 8;
+                    const d2 = 60 + Math.random() * 50;
+                    el.style.cssText = `
+                        left:${screenX}px;top:${screenY}px;
+                        --tx15:${Math.cos(a2)*d2*0.3}px;--ty15:${Math.sin(a2)*d2*0.3}px;
+                        --tx50:${Math.cos(a2)*d2*0.6}px;--ty50:${Math.sin(a2)*d2*0.6}px;
+                        --tx85:${Math.cos(a2)*d2*0.85}px;--ty85:${Math.sin(a2)*d2*0.85}px;
+                        --tx:${Math.cos(a2)*d2}px;--ty:${Math.sin(a2)*d2}px;
+                        --r:${Math.random()*360}deg;
+                        animation:sparkle-fly-big 1.0s ease-out forwards;
+                    `;
+                    container.appendChild(el);
+                    setTimeout(() => el.remove(), 1100);
+                }
             }
         }
 
@@ -579,12 +637,13 @@
             container.appendChild(wave);
             setTimeout(() => wave.remove(), 700);
 
-            // 超大烟花
-            spawnFireworks(screenX, screenY, 80, 'big');
+            // 超大 ✨ 烟花
+            spawnFireworks(screenX, screenY, 50, 'big');
 
             // 额外延迟爆发
-            setTimeout(() => spawnFireworks(screenX+15, screenY-10, 40, 'big'), 150);
-            setTimeout(() => spawnFireworks(screenX-15, screenY+10, 40, 'big'), 250);
+            setTimeout(() => spawnFireworks(screenX - 25, screenY - 15, 28, 'big'), 120);
+            setTimeout(() => spawnFireworks(screenX + 25, screenY + 10, 28, 'big'), 200);
+            setTimeout(() => spawnFireworks(screenX, screenY, 14, 'big'), 300);
         }
 
         // ============ 处理匹配（烟花 + 炸弹 + 连锁） ============
@@ -632,11 +691,11 @@
                     const screenPos = getCellScreenPos(Math.round(center.row), Math.round(center.col));
 
                     if (gsize === 3) {
-                        // 小烟花
-                        spawnFireworks(screenPos.x, screenPos.y, 22, 'small');
+                        // 小烟花：12 个 ✨
+                        spawnFireworks(screenPos.x, screenPos.y, 12, 'small');
                     } else if (gsize >= 4) {
-                        // 大烟花
-                        spawnFireworks(screenPos.x, screenPos.y, 55, 'big');
+                        // 大烟花：28 个 ✨ + 炸弹
+                        spawnFireworks(screenPos.x, screenPos.y, 28, 'big');
                         // 创建炸弹：保留 group 中一个位置不消除，变成炸弹
                         const bombIdx = Math.floor(group.length / 2); // 中间位置
                         const [br, bc] = group[bombIdx];
