@@ -296,7 +296,7 @@
                 dragStartCol = pos.col;
                 dragTargetRow = pos.row;
                 dragTargetCol = pos.col;
-                const pt = getEventPoint(e);
+                const pt = getTouchClient(e);
                 dragStartX = pt.x;
                 dragStartY = pt.y;
                 // 视觉反馈
@@ -309,7 +309,7 @@
             function onPointerMove(e) {
                 if (dragStartRow < 0 || isProcessing) return;
                 e.preventDefault();
-                const pt = getEventPoint(e);
+                const pt = getTouchClient(e);
                 const dx = pt.x - dragStartX;
                 const dy = pt.y - dragStartY;
                 const absDx = Math.abs(dx);
@@ -358,7 +358,7 @@
                 const targetEl = getCellElement(dragTargetRow, dragTargetCol);
                 if (targetEl) targetEl.classList.remove('dragging');
 
-                const pt = getEventPoint(e);
+                const pt = getTouchClient(e);
                 const dx = pt.x - dragStartX;
                 const dy = pt.y - dragStartY;
                 const dist = Math.sqrt(dx*dx + dy*dy);
@@ -381,10 +381,8 @@
             }
 
             function getCellFromEvent(e) {
-                const el = document.elementFromPoint(
-                    (e.touches ? e.touches[0].clientX : e.clientX) || 0,
-                    (e.touches ? e.touches[0].clientY : e.clientY) || 0
-                );
+                const pt = getTouchClient(e);
+                const el = document.elementFromPoint(pt.x, pt.y);
                 if (!el) return null;
                 const cell = el.closest('.cell');
                 if (!cell) return null;
@@ -393,11 +391,10 @@
                 return isNaN(row) ? null : { row, col };
             }
 
-            function getEventPoint(e) {
-                return {
-                    x: (e.touches ? e.touches[0].clientX : e.clientX) || 0,
-                    y: (e.touches ? e.touches[0].clientY : e.clientY) || 0,
-                };
+            function getTouchClient(e) {
+                if (e.touches && e.touches.length > 0) return { x: e.touches[0].clientX, y: e.touches[0].clientY };
+                if (e.changedTouches && e.changedTouches.length > 0) return { x: e.changedTouches[0].clientX, y: e.changedTouches[0].clientY };
+                return { x: e.clientX || 0, y: e.clientY || 0 };
             }
 
             function cleanDrag() {
